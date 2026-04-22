@@ -1,0 +1,23 @@
+Q1. Write a SQL solution to output big countries' name, population and area.
+
+ans.
+select name, population, area
+from World
+where area > 3000000 or population > 25000000;
+
+Q2. Given three tables: salesperson, company, orders.
+Output all the names in the table salesperson, who didn’t have sales to company 'RED'.
+
+ans.
+select distinct s.name
+from salesperson s
+where s.sales_id not in ( select o.sales_id from orders o join company c on c.com_id = o.com_id where c.com_id =1);
+
+Q3. Write a SQL query for a report that provides the pairs (actor_id, director_id) where the actor have co-worked with the director at least 3 times.
+
+ans.
+select actor_id, director_id
+from actordirector
+group by actor_id, director_id
+having count(*) >= 3;
+
